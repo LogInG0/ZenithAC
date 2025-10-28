@@ -1,0 +1,4 @@
+name: ZenithAC
+version: '${version}'
+main: wtf.pawlend.zenithac.ZenithAC
+api-version: '1.21'
