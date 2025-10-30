@@ -1,0 +1,5 @@
+name: ZenithAC
+version: '${version}'
+main: wtf.pawlend.zenithac.ZenithAC
+api-version: '1.20'
+depend: [ProtocolLib]
