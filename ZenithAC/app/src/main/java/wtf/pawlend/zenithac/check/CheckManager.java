@@ -2,8 +2,7 @@ package wtf.pawlend.zenithac.check;
 
 import com.comphenix.protocol.ProtocolLibrary;
 import com.comphenix.protocol.events.PacketAdapter;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitRunnable;
 import wtf.pawlend.zenithac.ZenithAC;
 import wtf.pawlend.zenithac.data.PlayerData;
@@ -22,11 +21,51 @@ public class CheckManager {
     }
 
     public void registerChecks(PlayerData playerData) {
-        AimCheck aimCheck = new AimCheck(playerData);
-        checks.add(aimCheck);
-        PacketAdapter listener = new AimCheck.AimCheckPacketListener(plugin, aimCheck);
+        addAimA(playerData);
+        addAimB(playerData);
+        addAimC(playerData);
+        addAimD(playerData);
+        addReach(playerData);
+    }
+
+    private void addAimA(PlayerData data) {
+        AimCheckA check = new AimCheckA(data);
+        checks.add(check);
+        PacketAdapter listener = new AimCheckA.AimCheckAPacketListener(plugin, check);
         ProtocolLibrary.getProtocolManager().addPacketListener(listener);
-        playerData.getPacketListeners().add(listener);
+        data.getPacketListeners().add(listener);
+    }
+
+    private void addAimB(PlayerData data) {
+        AimCheckB check = new AimCheckB(data);
+        checks.add(check);
+        PacketAdapter listener = new AimCheckB.AimCheckBPacketListener(plugin, check);
+        ProtocolLibrary.getProtocolManager().addPacketListener(listener);
+        data.getPacketListeners().add(listener);
+    }
+
+    private void addAimC(PlayerData data) {
+        AimCheckC check = new AimCheckC(data);
+        checks.add(check);
+        PacketAdapter listener = new AimCheckC.AimCheckCPacketListener(plugin, check);
+        ProtocolLibrary.getProtocolManager().addPacketListener(listener);
+        data.getPacketListeners().add(listener);
+    }
+
+    private void addAimD(PlayerData data) {
+        AimCheckD check = new AimCheckD(data);
+        checks.add(check);
+        PacketAdapter listener = new AimCheckD.AimCheckDPacketListener(plugin, check);
+        ProtocolLibrary.getProtocolManager().addPacketListener(listener);
+        data.getPacketListeners().add(listener);
+    }
+
+    private void addReach(PlayerData data) {
+        ReachCheck check = new ReachCheck(data);
+        checks.add(check);
+        PacketAdapter listener = new ReachCheck.ReachCheckPacketListener(plugin, check);
+        ProtocolLibrary.getProtocolManager().addPacketListener(listener);
+        data.getPacketListeners().add(listener);
     }
 
     private void startTicking() {

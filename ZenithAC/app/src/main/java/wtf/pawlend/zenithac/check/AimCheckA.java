@@ -11,13 +11,13 @@ import wtf.pawlend.zenithac.util.StatisticUtil;
 import java.util.ArrayList;
 import java.util.List;
 
-public class AimCheck extends Check {
+public class AimCheckA extends Check {
 
     private final double maxDeviation = 0.09;
     private final double maxJerk = 0.12;
 
-    public AimCheck(PlayerData playerData) {
-        super(playerData, "Aim", 20);
+    public AimCheckA(PlayerData playerData) {
+        super(playerData, "Aim (A)", 20);
     }
 
     public void onRotation(float yaw, float pitch) {
@@ -51,11 +51,11 @@ public class AimCheck extends Check {
         }
     }
 
-    public static class AimCheckPacketListener extends PacketAdapter {
+    public static class AimCheckAPacketListener extends PacketAdapter {
 
-        private final AimCheck check;
+        private final AimCheckA check;
 
-        public AimCheckPacketListener(Plugin plugin, AimCheck check) {
+        public AimCheckAPacketListener(Plugin plugin, AimCheckA check) {
             super(plugin, PacketType.Play.Client.USE_ENTITY, PacketType.Play.Client.POSITION_LOOK);
             this.check = check;
         }

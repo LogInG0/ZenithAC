@@ -16,6 +16,7 @@ public class PlayerData {
     private long lastAttackTime;
     private float lastYaw, lastPitch;
     private final List<Double> combatYawDeltas = new ArrayList<>();
+    private final List<Double> combatPitchDeltas = new ArrayList<>();
     private final List<PacketAdapter> packetListeners = new ArrayList<>();
 
     public PlayerData(Player player) {
