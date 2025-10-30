@@ -1,23 +1,21 @@
 package wtf.pawlend.zenithac.check;
 
 import lombok.Getter;
-import org.bukkit.Bukkit;
 import wtf.pawlend.zenithac.ZenithAC;
 import wtf.pawlend.zenithac.data.PlayerData;
+import wtf.pawlend.zenithac.punishments.Punishment;
 
 @Getter
 public abstract class Check {
 
     protected final PlayerData playerData;
     private final String name;
-    private double violationLevel;
+    private int violationLevel;
     private long lastFlagTime;
-    private final int maxViolations;
 
-    public Check(PlayerData playerData, String name, int maxViolations) {
+    public Check(PlayerData playerData, String name) {
         this.playerData = playerData;
         this.name = name;
-        this.maxViolations = maxViolations;
         this.lastFlagTime = System.currentTimeMillis();
     }
 
@@ -26,19 +24,19 @@ public abstract class Check {
         this.lastFlagTime = System.currentTimeMillis();
         ZenithAC.getInstance().getAlertManager().handleViolation(this, debugInfo);
 
-        if (this.violationLevel >= maxViolations) {
-            punish();
+        Punishment punishment = ZenithAC.getInstance().getConfigManager().getPunishment(this.name, this.violationLevel);
+        if (punishment != null) {
+            punish(punishment);
         }
     }
 
-    protected void punish() {
-        Bukkit.getScheduler().runTask(ZenithAC.getInstance(), () -> {
-            playerData.getPlayer().kickPlayer("[ZenithAC] Unfair Advantage");
-        });
+    protected void punish(Punishment punishment) {
+        ZenithAC.getInstance().getPunishmentManager().executePunishment(playerData.getPlayer(), punishment);
+        this.violationLevel = 0;
     }
 
     protected void decay() {
-        this.violationLevel = Math.max(0.0, violationLevel - 0.25);
+        this.violationLevel = Math.max(0, violationLevel - 1);
     }
 
     public void tick() {

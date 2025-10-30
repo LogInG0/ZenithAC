@@ -1,9 +1,5 @@
 package wtf.pawlend.zenithac.check;
 
-import com.comphenix.protocol.PacketType;
-import com.comphenix.protocol.events.PacketAdapter;
-import com.comphenix.protocol.events.PacketEvent;
-import org.bukkit.plugin.Plugin;
 import wtf.pawlend.zenithac.ZenithAC;
 import wtf.pawlend.zenithac.data.PlayerData;
 
@@ -11,9 +7,13 @@ public class AimCheckD extends Check {
 
     private float lastDeltaYaw;
     private float lastDeltaPitch;
+    private final double minAccel;
+    private final double minDelta;
 
     public AimCheckD(PlayerData playerData) {
-        super(playerData, "AimD", ZenithAC.getInstance().getConfigManager().getMaxViolations("AimD"));
+        super(playerData, "AimD");
+        this.minAccel = ZenithAC.getInstance().getConfigManager().getDouble("checks.AimD.min-accel", 0.001);
+        this.minDelta = ZenithAC.getInstance().getConfigManager().getDouble("checks.AimD.min-delta", 0.1);
     }
 
     public void onRotation(float yaw, float pitch) {
@@ -25,32 +25,15 @@ public class AimCheckD extends Check {
         float accelYaw = Math.abs(deltaYaw - lastDeltaYaw);
         float accelPitch = Math.abs(deltaPitch - lastDeltaPitch);
 
-        if (accelYaw < 0.001f && deltaYaw > 0.1f) {
+        if (accelYaw < minAccel && deltaYaw > minDelta) {
             flag("yaw_accel:" + accelYaw);
         }
 
-        if (accelPitch < 0.001f && deltaPitch > 0.1f) {
+        if (accelPitch < minAccel && deltaPitch > minDelta) {
             flag("pitch_accel:" + accelPitch);
         }
 
         lastDeltaYaw = deltaYaw;
         lastDeltaPitch = deltaPitch;
-    }
-
-    public static class AimCheckDPacketListener extends PacketAdapter {
-
-        private final AimCheckD check;
-
-        public AimCheckDPacketListener(Plugin plugin, AimCheckD check) {
-            super(plugin, PacketType.Play.Client.POSITION_LOOK);
-            this.check = check;
-        }
-
-        @Override
-        public void onPacketReceiving(PacketEvent event) {
-            float yaw = event.getPacket().getFloat().read(0);
-            float pitch = event.getPacket().getFloat().read(1);
-            check.onRotation(yaw, pitch);
-        }
     }
 }

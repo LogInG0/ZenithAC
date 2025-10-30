@@ -1,0 +1,4 @@
+# ZenithAC Alerts Configuration
+# Placeholders: %player%, %check%, %vl%, %details%
+
+alert-message: "&c[ZenithAC] &7%player% failed &c%check% &7(VL: %vl%) &7[%details%]"

@@ -16,6 +16,7 @@ import wtf.pawlend.zenithac.data.PlayerData;
 import wtf.pawlend.zenithac.data.PlayerDataManager;
 import wtf.pawlend.zenithac.manager.AlertManager;
 import wtf.pawlend.zenithac.manager.ConfigManager;
+import wtf.pawlend.zenithac.manager.PunishmentManager;
 
 @Getter
 public class ZenithAC extends JavaPlugin implements Listener {
@@ -24,6 +25,7 @@ public class ZenithAC extends JavaPlugin implements Listener {
     private CheckManager checkManager;
     private AlertManager alertManager;
     private ConfigManager configManager;
+    private PunishmentManager punishmentManager;
 
     private static ZenithAC instance;
 
@@ -34,7 +36,8 @@ public class ZenithAC extends JavaPlugin implements Listener {
         playerDataManager = new PlayerDataManager();
         checkManager = new CheckManager(this);
         ZenithCommand zenithCommand = new ZenithCommand(this);
-        alertManager = new AlertManager(zenithCommand);
+        alertManager = new AlertManager(this, zenithCommand);
+        punishmentManager = new PunishmentManager(this);
 
         getCommand("zenithac").setExecutor(zenithCommand);
 

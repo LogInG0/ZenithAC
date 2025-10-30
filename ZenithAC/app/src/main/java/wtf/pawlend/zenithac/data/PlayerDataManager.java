@@ -2,6 +2,7 @@ package wtf.pawlend.zenithac.data;
 
 import org.bukkit.entity.Player;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -20,5 +21,9 @@ public class PlayerDataManager {
 
     public PlayerData getPlayerData(Player player) {
         return playerDataMap.get(player.getUniqueId());
+    }
+
+    public Collection<PlayerData> getAllPlayerData() {
+        return playerDataMap.values();
     }
 }

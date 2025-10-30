@@ -3,16 +3,36 @@
 checks:
   AimA:
     enabled: true
-    max-violations: 20
+    max-deviation: 0.09
+    max-jerk: 0.12
   AimB:
     enabled: true
-    max-violations: 25
+    max-std-dev: 0.05
   AimC:
     enabled: true
-    max-violations: 15
+    min-gcd: 1000
   AimD:
     enabled: true
-    max-violations: 30
+    min-accel: 0.001
+    min-delta: 0.1
+  AimE:
+    enabled: true
+    max-patterns: 5
   Reach:
     enabled: true
-    max-violations: 10
+    max-reach: 3.1
+  CriticalsA:
+    enabled: true
+  CriticalsB:
+    enabled: true
+  HitboxA:
+    enabled: true
+    max-angle: 0.5
+  ReachB:
+    enabled: true
+  HitMiss:
+    enabled: true
+    suspicious-hit-ratio: 0.95
+    suspicious-distance-threshold: 3.0
+    min-attacks-for-analysis: 20
+    max-perfect-accuracy-threshold: 0.98

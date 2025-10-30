@@ -1,10 +1,5 @@
 package wtf.pawlend.zenithac.check;
 
-import com.comphenix.protocol.PacketType;
-import com.comphenix.protocol.events.PacketAdapter;
-import com.comphenix.protocol.events.PacketEvent;
-import com.comphenix.protocol.wrappers.EnumWrappers;
-import org.bukkit.plugin.Plugin;
 import wtf.pawlend.zenithac.ZenithAC;
 import wtf.pawlend.zenithac.data.PlayerData;
 import wtf.pawlend.zenithac.util.StatisticUtil;
@@ -14,11 +9,13 @@ import java.util.List;
 
 public class AimCheckA extends Check {
 
-    private final double maxDeviation = 0.09;
-    private final double maxJerk = 0.12;
+    private final double maxDeviation;
+    private final double maxJerk;
 
     public AimCheckA(PlayerData playerData) {
-        super(playerData, "AimA", ZenithAC.getInstance().getConfigManager().getMaxViolations("AimA"));
+        super(playerData, "AimA");
+        this.maxDeviation = ZenithAC.getInstance().getConfigManager().getDouble("checks.AimA.max-deviation", 0.09);
+        this.maxJerk = ZenithAC.getInstance().getConfigManager().getDouble("checks.AimA.max-jerk", 0.12);
     }
 
     public void onRotation(float yaw, float pitch) {
@@ -51,30 +48,6 @@ public class AimCheckA extends Check {
             flag(String.format("dev:%.4f jerk:%.4f", deviation, jerk));
         } else {
             decay();
-        }
-    }
-
-    public static class AimCheckAPacketListener extends PacketAdapter {
-
-        private final AimCheckA check;
-
-        public AimCheckAPacketListener(Plugin plugin, AimCheckA check) {
-            super(plugin, PacketType.Play.Client.USE_ENTITY, PacketType.Play.Client.POSITION_LOOK);
-            this.check = check;
-        }
-
-        @Override
-        public void onPacketReceiving(PacketEvent event) {
-            if (event.getPacketType() == PacketType.Play.Client.USE_ENTITY &&
-                    event.getPacket().getEntityUseActions().read(0) == EnumWrappers.EntityUseAction.ATTACK) {
-                check.playerData.setLastAttackTime(System.currentTimeMillis());
-            }
-
-            if (event.getPacketType() == PacketType.Play.Client.POSITION_LOOK) {
-                float yaw = event.getPacket().getFloat().read(0);
-                float pitch = event.getPacket().getFloat().read(1);
-                check.onRotation(yaw, pitch);
-            }
         }
     }
 }

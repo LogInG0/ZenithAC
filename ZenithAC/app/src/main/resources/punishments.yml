@@ -1,0 +1,22 @@
+# ZenithAC Punishments Configuration
+
+punishments:
+  default:
+    20:
+      type: COMMAND
+      commands:
+        - "kick %player% Unfair Advantage"
+  AimA:
+    10:
+      type: COMMAND
+      commands:
+        - "warn %player% Aim Assistance"
+    20:
+      type: ANIMATED_KICK
+      message: "&cYou have been kicked for Aim Assistance."
+  AimB:
+    25:
+      type: KILL_AND_BAN
+      ban-command: "ban %player% 7d Unfair Advantage"
+      kill-message: "&cYou have been slain for cheating."
+  # Add other checks here...

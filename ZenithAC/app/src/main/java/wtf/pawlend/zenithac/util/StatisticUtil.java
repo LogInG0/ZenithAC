@@ -5,7 +5,7 @@ import java.util.List;
 public class StatisticUtil {
 
     public static double getStandardDeviation(List<Double> values) {
-        double mean = values.stream().mapToDouble(val -> val).average().orElse(0.0);
+        double mean = getAverage(values);
         double standardDeviation = 0.0;
         for (double num : values) {
             standardDeviation += Math.pow(num - mean, 2);
@@ -20,5 +20,9 @@ public class StatisticUtil {
             totalJerk += Math.abs(values.get(i) - values.get(i - 1));
         }
         return totalJerk / (values.size() - 1);
+    }
+
+    public static double getAverage(List<Double> values) {
+        return values.stream().mapToDouble(val -> val).average().orElse(0.0);
     }
 }

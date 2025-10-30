@@ -1,9 +1,5 @@
 package wtf.pawlend.zenithac.check;
 
-import com.comphenix.protocol.PacketType;
-import com.comphenix.protocol.events.PacketAdapter;
-import com.comphenix.protocol.events.PacketEvent;
-import org.bukkit.plugin.Plugin;
 import wtf.pawlend.zenithac.ZenithAC;
 import wtf.pawlend.zenithac.data.PlayerData;
 import wtf.pawlend.zenithac.util.MathUtil;
@@ -13,9 +9,11 @@ public class AimCheckC extends Check {
     private long lastTime;
     private float lastPitch;
     private float lastYaw;
+    private final int minGcd;
 
     public AimCheckC(PlayerData playerData) {
-        super(playerData, "AimC", ZenithAC.getInstance().getConfigManager().getMaxViolations("AimC"));
+        super(playerData, "AimC");
+        this.minGcd = ZenithAC.getInstance().getConfigManager().getInt("checks.AimC.min-gcd", 1000);
     }
 
     public void onRotation(float yaw, float pitch) {
@@ -36,7 +34,7 @@ public class AimCheckC extends Check {
 
         long gcd = MathUtil.gcd(Math.round(pitchDiff * 100000), Math.round(yawDiff * 100000));
 
-        if (gcd < 1000) {
+        if (gcd < minGcd) {
             flag("gcd:" + gcd);
         } else {
             decay();
@@ -45,22 +43,5 @@ public class AimCheckC extends Check {
         lastTime = now;
         lastPitch = pitch;
         lastYaw = yaw;
-    }
-
-    public static class AimCheckCPacketListener extends PacketAdapter {
-
-        private final AimCheckC check;
-
-        public AimCheckCPacketListener(Plugin plugin, AimCheckC check) {
-            super(plugin, PacketType.Play.Client.POSITION_LOOK);
-            this.check = check;
-        }
-
-        @Override
-        public void onPacketReceiving(PacketEvent event) {
-            float yaw = event.getPacket().getFloat().read(0);
-            float pitch = event.getPacket().getFloat().read(1);
-            check.onRotation(yaw, pitch);
-        }
     }
 }

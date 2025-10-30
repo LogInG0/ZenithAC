@@ -2,18 +2,14 @@ package wtf.pawlend.zenithac.check;
 
 import com.comphenix.protocol.ProtocolLibrary;
 import com.comphenix.protocol.events.PacketAdapter;
-import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitRunnable;
 import wtf.pawlend.zenithac.ZenithAC;
 import wtf.pawlend.zenithac.data.PlayerData;
-
-import java.util.ArrayList;
-import java.util.List;
+import wtf.pawlend.zenithac.listener.PlayerPacketListener;
 
 public class CheckManager {
 
     private final ZenithAC plugin;
-    private final List<Check> checks = new ArrayList<>();
 
     public CheckManager(ZenithAC plugin) {
         this.plugin = plugin;
@@ -21,59 +17,31 @@ public class CheckManager {
     }
 
     public void registerChecks(PlayerData playerData) {
-        addAimA(playerData);
-        addAimB(playerData);
-        addAimC(playerData);
-        addAimD(playerData);
-        addReach(playerData);
-    }
+        playerData.getChecks().add(new AimCheckA(playerData));
+        playerData.getChecks().add(new AimCheckB(playerData));
+        playerData.getChecks().add(new AimCheckC(playerData));
+        playerData.getChecks().add(new AimCheckD(playerData));
+        playerData.getChecks().add(new AimCheckE(playerData));
+        playerData.getChecks().add(new ReachCheck(playerData));
+        playerData.getChecks().add(new CriticalsCheckA(playerData));
+        playerData.getChecks().add(new CriticalsCheckB(playerData));
+        playerData.getChecks().add(new HitboxCheckA(playerData));
+        playerData.getChecks().add(new ReachCheckB(playerData));
+        playerData.getChecks().add(new HitMissCheck(playerData));
 
-    private void addAimA(PlayerData data) {
-        AimCheckA check = new AimCheckA(data);
-        checks.add(check);
-        PacketAdapter listener = new AimCheckA.AimCheckAPacketListener(plugin, check);
+        PacketAdapter listener = new PlayerPacketListener(plugin, playerData);
         ProtocolLibrary.getProtocolManager().addPacketListener(listener);
-        data.getPacketListeners().add(listener);
-    }
-
-    private void addAimB(PlayerData data) {
-        AimCheckB check = new AimCheckB(data);
-        checks.add(check);
-        PacketAdapter listener = new AimCheckB.AimCheckBPacketListener(plugin, check);
-        ProtocolLibrary.getProtocolManager().addPacketListener(listener);
-        data.getPacketListeners().add(listener);
-    }
-
-    private void addAimC(PlayerData data) {
-        AimCheckC check = new AimCheckC(data);
-        checks.add(check);
-        PacketAdapter listener = new AimCheckC.AimCheckCPacketListener(plugin, check);
-        ProtocolLibrary.getProtocolManager().addPacketListener(listener);
-        data.getPacketListeners().add(listener);
-    }
-
-    private void addAimD(PlayerData data) {
-        AimCheckD check = new AimCheckD(data);
-        checks.add(check);
-        PacketAdapter listener = new AimCheckD.AimCheckDPacketListener(plugin, check);
-        ProtocolLibrary.getProtocolManager().addPacketListener(listener);
-        data.getPacketListeners().add(listener);
-    }
-
-    private void addReach(PlayerData data) {
-        ReachCheck check = new ReachCheck(data);
-        checks.add(check);
-        PacketAdapter listener = new ReachCheck.ReachCheckPacketListener(plugin, check);
-        ProtocolLibrary.getProtocolManager().addPacketListener(listener);
-        data.getPacketListeners().add(listener);
+        playerData.getPacketListeners().add(listener);
     }
 
     private void startTicking() {
         new BukkitRunnable() {
             @Override
             public void run() {
-                for (Check check : checks) {
-                    check.tick();
+                for (PlayerData data : plugin.getPlayerDataManager().getAllPlayerData()) {
+                    for (Check check : data.getChecks()) {
+                        check.tick();
+                    }
                 }
             }
         }.runTaskTimer(plugin, 0L, 20L);
