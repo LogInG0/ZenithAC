@@ -1,0 +1,18 @@
+# ZenithAC Configuration
+
+checks:
+  AimA:
+    enabled: true
+    max-violations: 20
+  AimB:
+    enabled: true
+    max-violations: 25
+  AimC:
+    enabled: true
+    max-violations: 15
+  AimD:
+    enabled: true
+    max-violations: 30
+  Reach:
+    enabled: true
+    max-violations: 10

@@ -4,6 +4,7 @@ import com.comphenix.protocol.PacketType;
 import com.comphenix.protocol.events.PacketAdapter;
 import com.comphenix.protocol.events.PacketEvent;
 import org.bukkit.plugin.Plugin;
+import wtf.pawlend.zenithac.ZenithAC;
 import wtf.pawlend.zenithac.data.PlayerData;
 
 public class AimCheckD extends Check {
@@ -12,10 +13,12 @@ public class AimCheckD extends Check {
     private float lastDeltaPitch;
 
     public AimCheckD(PlayerData playerData) {
-        super(playerData, "Aim (D)", 30);
+        super(playerData, "AimD", ZenithAC.getInstance().getConfigManager().getMaxViolations("AimD"));
     }
 
     public void onRotation(float yaw, float pitch) {
+        if (!ZenithAC.getInstance().getConfigManager().isCheckEnabled("AimD")) return;
+
         float deltaYaw = Math.abs(yaw - playerData.getLastYaw());
         float deltaPitch = Math.abs(pitch - playerData.getLastPitch());
 

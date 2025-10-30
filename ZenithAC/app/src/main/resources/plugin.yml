@@ -3,3 +3,18 @@ version: '${version}'
 main: wtf.pawlend.zenithac.ZenithAC
 api-version: '1.20'
 depend: [ProtocolLib]
+commands:
+  zenithac:
+    description: Main command for ZenithAC.
+    usage: /<command> [reload|alerts]
+    permission: zenithac.command
+permissions:
+  zenithac.command:
+    description: Allows usage of the main /zenithac command.
+    default: op
+  zenithac.reload:
+    description: Allows reloading the ZenithAC configuration.
+    default: op
+  zenithac.alerts:
+    description: Allows receiving anti-cheat alerts.
+    default: op

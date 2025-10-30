@@ -11,9 +11,11 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 import wtf.pawlend.zenithac.check.CheckManager;
+import wtf.pawlend.zenithac.command.ZenithCommand;
 import wtf.pawlend.zenithac.data.PlayerData;
 import wtf.pawlend.zenithac.data.PlayerDataManager;
 import wtf.pawlend.zenithac.manager.AlertManager;
+import wtf.pawlend.zenithac.manager.ConfigManager;
 
 @Getter
 public class ZenithAC extends JavaPlugin implements Listener {
@@ -21,15 +23,20 @@ public class ZenithAC extends JavaPlugin implements Listener {
     private PlayerDataManager playerDataManager;
     private CheckManager checkManager;
     private AlertManager alertManager;
+    private ConfigManager configManager;
 
     private static ZenithAC instance;
 
     @Override
     public void onEnable() {
         instance = this;
+        configManager = new ConfigManager(this);
         playerDataManager = new PlayerDataManager();
         checkManager = new CheckManager(this);
-        alertManager = new AlertManager();
+        ZenithCommand zenithCommand = new ZenithCommand(this);
+        alertManager = new AlertManager(zenithCommand);
+
+        getCommand("zenithac").setExecutor(zenithCommand);
 
         Bukkit.getPluginManager().registerEvents(this, this);
 

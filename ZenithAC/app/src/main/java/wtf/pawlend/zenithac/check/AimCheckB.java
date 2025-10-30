@@ -4,6 +4,7 @@ import com.comphenix.protocol.PacketType;
 import com.comphenix.protocol.events.PacketAdapter;
 import com.comphenix.protocol.events.PacketEvent;
 import org.bukkit.plugin.Plugin;
+import wtf.pawlend.zenithac.ZenithAC;
 import wtf.pawlend.zenithac.data.PlayerData;
 import wtf.pawlend.zenithac.util.StatisticUtil;
 
@@ -15,10 +16,12 @@ public class AimCheckB extends Check {
     private final double maxStdDev = 0.05;
 
     public AimCheckB(PlayerData playerData) {
-        super(playerData, "Aim (B)", 25);
+        super(playerData, "AimB", ZenithAC.getInstance().getConfigManager().getMaxViolations("AimB"));
     }
 
     public void onRotation(float yaw, float pitch) {
+        if (!ZenithAC.getInstance().getConfigManager().isCheckEnabled("AimB")) return;
+
         boolean inCombat = (System.currentTimeMillis() - playerData.getLastAttackTime()) < 1000L;
         if (!inCombat) return;
 

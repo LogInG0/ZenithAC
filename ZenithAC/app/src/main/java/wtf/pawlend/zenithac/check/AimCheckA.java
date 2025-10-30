@@ -5,6 +5,7 @@ import com.comphenix.protocol.events.PacketAdapter;
 import com.comphenix.protocol.events.PacketEvent;
 import com.comphenix.protocol.wrappers.EnumWrappers;
 import org.bukkit.plugin.Plugin;
+import wtf.pawlend.zenithac.ZenithAC;
 import wtf.pawlend.zenithac.data.PlayerData;
 import wtf.pawlend.zenithac.util.StatisticUtil;
 
@@ -17,10 +18,12 @@ public class AimCheckA extends Check {
     private final double maxJerk = 0.12;
 
     public AimCheckA(PlayerData playerData) {
-        super(playerData, "Aim (A)", 20);
+        super(playerData, "AimA", ZenithAC.getInstance().getConfigManager().getMaxViolations("AimA"));
     }
 
     public void onRotation(float yaw, float pitch) {
+        if (!ZenithAC.getInstance().getConfigManager().isCheckEnabled("AimA")) return;
+
         boolean inCombat = (System.currentTimeMillis() - playerData.getLastAttackTime()) < 1000L;
         if (!inCombat) return;
 

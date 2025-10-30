@@ -8,6 +8,7 @@ import org.bukkit.GameMode;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
+import wtf.pawlend.zenithac.ZenithAC;
 import wtf.pawlend.zenithac.data.PlayerData;
 
 public class ReachCheck extends Check {
@@ -15,10 +16,11 @@ public class ReachCheck extends Check {
     private final double maxReach = 3.1;
 
     public ReachCheck(PlayerData playerData) {
-        super(playerData, "Reach", 10);
+        super(playerData, "Reach", ZenithAC.getInstance().getConfigManager().getMaxViolations("Reach"));
     }
 
     public void onAttack(Player attacker, Entity victim) {
+        if (!ZenithAC.getInstance().getConfigManager().isCheckEnabled("Reach")) return;
         if (attacker.getGameMode() == GameMode.CREATIVE) return;
 
         double distance = attacker.getLocation().toVector().distance(victim.getLocation().toVector());
